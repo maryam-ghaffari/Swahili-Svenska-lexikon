@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swahili ↔ Svenska Lexikon</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <div class="header-inner">
+                <div class="logo">
+                    <span class="logo-icon" aria-hidden="true">📖</span>
+                    <div>
+                        <h1>Swahili ↔ Svenska</h1>
+                        <p class="tagline">Ett lexikon för enskilda ord</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="search-section" aria-labelledby="search-heading">
+                <h2 id="search-heading" class="visually-hidden">Sök i lexikonet</h2>
+
+                <div class="direction-toggle" role="group" aria-label="Sökriktning">
+                    <button type="button" class="direction-btn active" data-direction="swahili_to_swedish" aria-pressed="true">
+                        <span class="direction-from">Swahili</span>
+                        <span class="direction-arrow" aria-hidden="true">→</span>
+                        <span class="direction-to">Svenska</span>
+                    </button>
+                    <button type="button" class="direction-btn" data-direction="swedish_to_swahili" aria-pressed="false">
+                        <span class="direction-from">Svenska</span>
+                        <span class="direction-arrow" aria-hidden="true">→</span>
+                        <span class="direction-to">Swahili</span>
+                    </button>
+                </div>
+
+                <form id="search-form" class="search-form" novalidate>
+                    <label for="search-input" class="search-label" id="search-label">
+                        Sök ett ord på Swahili
+                    </label>
+                    <div class="search-row">
+                        <input
+                            type="text"
+                            id="search-input"
+                            class="search-input"
+                            placeholder="t.ex. habari"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-describedby="search-hint"
+                        >
+                        <button type="submit" class="search-btn" id="search-btn">
+                            Sök
+                        </button>
+                    </div>
+                    <p class="search-hint" id="search-hint">
+                        Endast ett ord åt gången. Meningar och fraser stöds inte.
+                    </p>
+                </form>
+            </section>
+
+            <div id="message-area" class="message-area" role="alert" aria-live="polite" hidden></div>
+
+            <section id="result-section" class="result-section" hidden aria-labelledby="result-heading">
+                <h2 id="result-heading" class="visually-hidden">Sökresultat</h2>
+                <article class="result-card">
+                    <div id="result-source-badge" class="result-source-badge" hidden>
+                        Google Translate
+                    </div>
+                    <header class="result-header">
+                        <div class="result-word-group">
+                            <span class="result-label">Ord</span>
+                            <p class="result-word" id="result-word"></p>
+                        </div>
+                        <div class="result-word-group">
+                            <span class="result-label">Översättning</span>
+                            <p class="result-translation" id="result-translation"></p>
+                        </div>
+                    </header>
+
+                    <dl class="result-details">
+                        <div class="detail-row" id="detail-pos-row" hidden>
+                            <dt>Ordklass</dt>
+                            <dd id="result-pos"></dd>
+                        </div>
+                        <div class="detail-row" id="detail-alternatives-row" hidden>
+                            <dt>Alternativa översättningar</dt>
+                            <dd id="result-alternatives"></dd>
+                        </div>
+                        <div class="detail-row" id="detail-pronunciation-row" hidden>
+                            <dt>Uttal</dt>
+                            <dd id="result-pronunciation"></dd>
+                        </div>
+                        <div class="detail-row" id="detail-example-row" hidden>
+                            <dt>Exempel</dt>
+                            <dd id="result-example"></dd>
+                        </div>
+                        <div class="detail-row" id="detail-notes-row" hidden>
+                            <dt>Anteckningar</dt>
+                            <dd id="result-notes"></dd>
+                        </div>
+                    </dl>
+                </article>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Lexikon – inte en översättningstjänst för meningar eller fraser.</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
